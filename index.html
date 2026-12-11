@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Little Check-in, Madam Tabeer ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Italianno&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blush:#f7e4e4;
+    --blush-deep:#eccfcf;
+    --ivory:#fdfaf6;
+    --cream:#f6efe4;
+    --gold:#c9a96a;
+    --gold-soft:#e2cfa5;
+    --rose:#d98a8a;
+    --rose-deep:#b96a6a;
+    --text:#5a4646;
+    --text-soft:#8a7474;
+    --glass:rgba(255,255,255,0.45);
+    --glass-border:rgba(255,255,255,0.6);
+    --shadow:0 20px 60px rgba(180,120,120,0.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(120% 80% at 80% 0%, #fbe7e2 0%, transparent 55%),
+      radial-gradient(120% 90% at 0% 20%, #f3e6cf 0%, transparent 50%),
+      linear-gradient(180deg,#fdfaf6 0%,#f9ece6 45%,#f6efe4 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Floating decor layers ---------- */
+  .particles,.hearts-layer,.flowers-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .particle{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(236,207,207,0.25));
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    10%{opacity:.7}
+    90%{opacity:.6}
+    100%{transform:translateY(-110vh) translateX(40px);opacity:0}
+  }
+  .heart{
+    position:absolute;bottom:-40px;
+    font-size:14px;color:rgba(217,138,138,0.55);
+    animation:heartUp linear infinite;
+  }
+  @keyframes heartUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    15%{opacity:.8}
+    100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+  }
+
+  /* ---------- SVG flower float ---------- */
+  .flower-float{position:absolute;animation:flowerDrift linear infinite;opacity:.5}
+  @keyframes flowerDrift{
+    0%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-60px) translateX(30px) rotate(180deg)}
+    100%{transform:translateY(-120vh) rotate(360deg)}
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+  /* ---------- Intro overlay ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:50;
+    background:radial-gradient(circle at 50% 40%, rgba(253,250,246,0.96), rgba(247,228,228,0.98));
+    display:flex;align-items:center;justify-content:center;
+    padding:32px;text-align:center;
+    transition:opacity 1s ease, visibility 1s ease;
+  }
+  #intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .intro-inner{max-width:600px;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+  .intro-ornament{
+    width:90px;height:90px;margin:0 auto 18px;
+    animation:spin 18s linear infinite, bloom 2s ease both;
+  }
+  .intro-title{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(2.2rem,7vw,3.4rem);color:var(--rose-deep);
+    line-height:1.2;letter-spacing:.5px;
+  }
+  .intro-script{
+    font-family:'Italianno',cursive;font-size:2.2rem;color:var(--gold);
+    margin:6px 0 22px;line-height:1;
+  }
+  .intro-body{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,3.5vw,1.3rem);
+    color:var(--text);font-style:italic;line-height:1.85;
+    margin:0 auto 36px;max-width:520px;white-space:pre-line;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+    font-family:'Poppins',sans-serif;font-weight:500;font-size:1rem;
+    color:#fff;background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    border:none;border-radius:50px;padding:15px 38px;
+    letter-spacing:.6px;box-shadow:0 14px 34px rgba(185,106,106,0.35);
+    transition:transform .35s ease, box-shadow .35s ease, filter .35s ease;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 44px rgba(185,106,106,0.45);filter:brightness(1.05)}
+  .btn:active{transform:translateY(0) scale(.99)}
+  .btn.gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#4a3a1a;box-shadow:0 14px 34px rgba(201,169,106,0.4)}
+  .btn.ghost{background:transparent;color:var(--rose-deep);border:1.5px solid var(--rose-deep);box-shadow:none}
+  .btn.ghost:hover{background:var(--rose-deep);color:#fff}
+
+  /* ---------- Music toggle ---------- */
+  #musicToggle{
+    position:fixed;top:18px;right:18px;z-index:40;
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--glass-border);background:var(--glass);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    color:var(--rose-deep);box-shadow:0 8px 24px rgba(180,120,120,0.18);
+    transition:transform .3s ease, background .3s ease;
+  }
+  #musicToggle:hover{transform:scale(1.08)}
+  #musicToggle svg{width:20px;height:20px}
+  #musicToggle.playing .icon-off{display:none}
+  #musicToggle:not(.playing) .icon-on{display:none}
+  .music-wave{display:none}
+  #musicToggle.playing .music-wave{display:flex;gap:2px;align-items:flex-end;height:14px}
+  #musicToggle.playing svg{display:none}
+  .music-wave span{width:3px;background:var(--rose-deep);border-radius:2px;animation:wave 1s ease-in-out infinite}
+  .music-wave span:nth-child(1){animation-delay:0s;height:6px}
+  .music-wave span:nth-child(2){animation-delay:.2s;height:14px}
+  .music-wave span:nth-child(3){animation-delay:.4s;height:9px}
+  .music-wave span:nth-child(4){animation-delay:.6s;height:13px}
+  @keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+  /* ---------- Header ---------- */
+  .page-head{padding:64px 0 8px;text-align:center}
+  .page-head h1{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(1.8rem,6vw,2.6rem);color:var(--rose-deep);
+    line-height:1.25;letter-spacing:.4px;
+  }
+  .page-head .sub{
+    font-family:'Italianno',cursive;font-size:1.8rem;color:var(--gold);margin-top:4px;
+  }
+
+  /* ---------- Section cards ---------- */
+  .section{
+    margin:38px 0;opacity:0;transform:translateY(40px);
+    transition:opacity 1s ease, transform 1s ease;
+    background:var(--glass);border:1px solid var(--glass-border);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-radius:28px;padding:clamp(26px,6vw,46px);
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .section.visible{opacity:1;transform:translateY(0)}
+  .section::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 60% at 100% 0%, rgba(236,207,207,0.35), transparent 55%);
+  }
+  .section-num{
+    font-family:'Italianno',cursive;font-size:2.4rem;color:var(--gold-soft);
+    line-height:1;display:block;margin-bottom:2px;
+  }
+  .section h2{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(1.5rem,5vw,2rem);color:var(--rose-deep);
+    margin-bottom:6px;letter-spacing:.3px;line-height:1.3;
+  }
+  .section .lead{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    color:var(--text-soft);font-size:1.05rem;margin-bottom:26px;
+  }
+  .divider{
+    width:70px;height:1px;margin:18px auto 26px;position:relative;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .divider::after{
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,169,106,0.2);
+  }
+
+  /* ---------- Question blocks ---------- */
+  .q{margin-bottom:30px}
+  .q-label{
+    display:block;font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:1.22rem;color:var(--text);margin-bottom:14px;line-height:1.45;
+  }
+  .q-hint{font-family:'Poppins',sans-serif;font-weight:300;font-size:.78rem;color:var(--text-soft);display:block;margin-top:-6px;margin-bottom:14px;font-style:italic}
+
+  /* Option cards */
+  .options{display:grid;gap:12px}
+  .opt{
+    position:relative;display:flex;align-items:center;gap:14px;
+    padding:16px 20px;border-radius:18px;cursor:pointer;
+    background:rgba(255,255,255,0.55);border:1.5px solid rgba(217,138,138,0.18);
+    transition:all .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .opt:hover{background:rgba(255,255,255,0.85);border-color:var(--rose);transform:translateY(-2px)}
+  .opt input{position:absolute;opacity:0;width:0;height:0}
+  .opt .dot{
+    flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+    border:2px solid var(--gold);background:#fff;position:relative;transition:all .3s ease;
+  }
+  .opt .text{font-family:'Poppins',sans-serif;font-size:.98rem;color:var(--text);font-weight:400}
+  .opt input:checked ~ .dot{background:linear-gradient(135deg,var(--rose),var(--rose-deep));border-color:var(--rose-deep);box-shadow:0 0 0 4px rgba(217,138,138,0.18)}
+  .opt input:checked ~ .dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+  .opt:has(input:checked){background:linear-gradient(135deg,rgba(247,228,228,0.85),rgba(253,250,246,0.85));border-color:var(--rose);box-shadow:0 10px 28px rgba(217,138,138,0.18)}
+  .opt:has(input:checked) .text{color:var(--rose-deep);font-weight:500}
+
+  /* Text fields */
+  textarea,input[type=text]{
+    width:100%;font-family:'Poppins',sans-serif;font-size:1rem;color:var(--text);
+    background:rgba(255,255,255,0.6);border:1.5px solid rgba(201,169,106,0.3);
+    border-radius:18px;padding:16px 18px;resize:vertical;line-height:1.7;
+    transition:border-color .3s ease, background .3s ease, box-shadow .3s ease;
+  }
+  textarea::placeholder,input::placeholder{color:#b9a3a3;font-style:italic;font-weight:300}
+  textarea:focus,input:focus{
+    outline:none;border-color:var(--rose);background:rgba(255,255,255,0.9);
+    box-shadow:0 0 0 4px rgba(217,138,138,0.14);
+  }
+  textarea{min-height:120px}
+  textarea.lg{min-height:170px}
+
+  /* numbered list (complaints) */
+  .q-num{
+    font-family:'Italianno',cursive;font-size:1.5rem;color:var(--gold);
+    margin-right:8px;vertical-align:middle;
+  }
+
+  /* ---------- Submit ---------- */
+  .submit-wrap{text-align:center;margin-top:14px}
+  .submit-wrap .btn{padding:18px 50px;font-size:1.08rem}
+  .form-note{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-soft);font-size:1rem;margin-top:14px}
+  .error-box{
+    display:none;margin-top:18px;padding:16px 22px;border-radius:16px;
+    background:rgba(217,138,138,0.12);border:1px solid var(--rose);color:var(--rose-deep);
+    font-size:.92rem;line-height:1.6;
+  }
+  .error-box.show{display:block;animation:rise .5s ease both}
+  .spinner{
+    display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.5);
+    border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;
+  }
+  .btn.loading .label{display:none}
+  .btn.loading .spinner{display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- Thank you overlay ---------- */
+  #thanks{
+    position:fixed;inset:0;z-index:60;display:none;
+    align-items:center;justify-content:center;padding:32px;text-align:center;
+    background:radial-gradient(circle at 50% 40%, rgba(253,250,246,0.97), rgba(247,228,228,0.98));
+    opacity:0;transition:opacity 1s ease;
+  }
+  #thanks.show{display:flex;opacity:1}
+  .thanks-inner{max-width:560px;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .thanks-flower{
+    width:120px;height:120px;margin:0 auto 20px;
+    animation:spin 22s linear infinite, bloomClose 1.6s ease both;
+  }
+  .thanks-title{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(2rem,7vw,3rem);color:var(--rose-deep);line-height:1.2;
+  }
+  .thanks-script{font-family:'Italianno',cursive;font-size:2.4rem;color:var(--gold);margin:8px 0 22px}
+  .thanks-body{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:clamp(1.05rem,3.5vw,1.25rem);color:var(--text);
+    line-height:1.85;margin:0 auto 34px;max-width:480px;
+  }
+
+  /* ---------- Animations helpers ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes bloom{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes bloomClose{from{opacity:0;transform:scale(.3) rotate(-90deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:560px){
+    .opt{padding:14px 16px;gap:12px}
+    .opt .text{font-size:.92rem}
+    .section{border-radius:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001s !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Decor layers -->
+<div class="particles" id="particles"></div>
+<div class="hearts-layer" id="hearts"></div>
+<div class="flowers-layer" id="flowers"></div>
+
+<!-- Music toggle -->
+<button id="musicToggle" aria-label="Toggle background music" title="Play soft music">
+  <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    <line x1="3" y1="3" x2="21" y2="21"/>
+  </svg>
+  <div class="music-wave"><span></span><span></span><span></span><span></span></div>
+</button>
+
+<!-- Intro overlay -->
+<div id="intro">
+  <div class="intro-inner">
+    <svg class="intro-ornament" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none">
+        <g stroke="#c9a96a" stroke-width="1.4">
+          <path d="M50 50 C 35 30, 20 40, 20 55 C 20 70, 35 72, 50 60"/>
+          <path d="M50 50 C 65 30, 80 40, 80 55 C 80 70, 65 72, 50 60"/>
+          <path d="M50 50 C 35 70, 35 82, 50 86 C 65 82, 65 70, 50 60"/>
+          <path d="M50 50 C 50 30, 44 18, 50 10 C 56 18, 50 30, 50 50"/>
+        </g>
+        <circle cx="50" cy="50" r="4" fill="#d98a8a"/>
+      </g>
+    </svg>
+    <h1 class="intro-title">Assalam o Alaikum,<br/>Madam Tabeer ♡</h1>
+    <div class="intro-script">a soft little check-in</div>
+    <p class="intro-body">Main jaanta hoon ke ap mujh se naraz hain, aur shayad filhaal baat karna bhi pasand na karein. Main ap par koi pressure nahi dalna chahta. Bas dil mein kuch choti choti baatein hain jo main ap se poochna chahta hoon.
+
+Aaj ap ka din kaisa guzra? Ap khush hain? Koi pareshani toh nahi? Aur agar mujh se koi shikayat hai, toh main usey bina safai diye sunna chahta hoon.</p>
+    <button class="btn" id="beginBtn">Let's Begin ♡</button>
+  </div>
+</div>
+
+<!-- Main form -->
+<main class="wrap" id="main" aria-hidden="true">
+  <header class="page-head">
+    <h1>A Little Check-in,<br/>Madam Tabeer ♡</h1>
+    <div class="sub">a gentle little diary</div>
+  </header>
+
+  <form id="diaryForm" action="https://formspree.io/f/xvkanlqj" method="POST" novalidate>
+    <!-- Formspree config: friendly email subject + disable captcha so fetch JSON works cleanly -->
+    <input type="hidden" name="_subject" value="A Little Check-in from Madam Tabeer ♡"/>
+    <input type="hidden" name="_captcha" value="false"/>
+
+    <!-- SECTION 1 -->
+    <section class="section" data-reveal>
+      <span class="section-num">one</span>
+      <h2>How are you today?</h2>
+      <div class="divider"></div>
+      <div class="q">
+        <label class="q-label">Madam, aaj ap kaisi hain?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="how_are_you" value="Bohat khush hoon ♡"><span class="dot"></span><span class="text">Bohat khush hoon ♡</span></label>
+          <label class="opt"><input type="radio" name="how_are_you" value="Theek hoon."><span class="dot"></span><span class="text">Theek hoon.</span></label>
+          <label class="opt"><input type="radio" name="how_are_you" value="Thori udaas hoon."><span class="dot"></span><span class="text">Thori udaas hoon.</span></label>
+          <label class="opt"><input type="radio" name="how_are_you" value="Pareshan hoon."><span class="dot"></span><span class="text">Pareshan hoon.</span></label>
+          <label class="opt"><input type="radio" name="how_are_you" value="Dil bilkul acha nahi hai."><span class="dot"></span><span class="text">Dil bilkul acha nahi hai.</span></label>
+          <label class="opt"><input type="radio" name="how_are_you" value="Kuch samajh nahi aa raha."><span class="dot"></span><span class="text">Kuch samajh nahi aa raha.</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="feeling_text">Agar ap batana chahein toh apke dil mein kya chal raha hai?</label>
+        <span class="q-hint">optional — only if you wish to share</span>
+        <textarea id="feeling_text" name="feeling_text" placeholder="Apke dil ki baat, jo bhi hai..." ></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section" data-reveal>
+      <span class="section-num">two</span>
+      <h2>How was your day?</h2>
+      <div class="divider"></div>
+      <div class="q">
+        <label class="q-label">Aaj apka din kaisa guzra?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="day_type" value="Bohat acha."><span class="dot"></span><span class="text">Bohat acha.</span></label>
+          <label class="opt"><input type="radio" name="day_type" value="Normal sa din tha."><span class="dot"></span><span class="text">Normal sa din tha.</span></label>
+          <label class="opt"><input type="radio" name="day_type" value="Thora mushkil tha."><span class="dot"></span><span class="text">Thora mushkil tha.</span></label>
+          <label class="opt"><input type="radio" name="day_type" value="Bohat stressful tha."><span class="dot"></span><span class="text">Bohat stressful tha.</span></label>
+          <label class="opt"><input type="radio" name="day_type" value="Aaj kuch khaas hua."><span class="dot"></span><span class="text">Aaj kuch khaas hua.</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="best_thing">Aaj ki sab se achi baat kya thi?</label>
+        <span class="q-hint">optional</span>
+        <textarea id="best_thing" name="best_thing" placeholder="Aaj ki sab se khoobsurat baat..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label" for="hurt_today">Kya aaj kisi baat ne apko hurt kiya?</label>
+        <span class="q-hint">optional — share only what feels right</span>
+        <textarea id="hurt_today" name="hurt_today" placeholder="Agar koi baat dil ko lagi..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label" for="smile_reason">Kya aaj ap kisi wajah se muskurayein?</label>
+        <span class="q-hint">optional</span>
+        <textarea id="smile_reason" name="smile_reason" placeholder="Aaj ki ek choti si muskurahat..." ></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section" data-reveal>
+      <span class="section-num">three</span>
+      <h2>Your Complaints</h2>
+      <p class="lead">Madam, apki shikayaat mere liye important hain.</p>
+      <div class="divider"></div>
+      <div class="q">
+        <label class="q-label"><span class="q-num">1.</span>Mujh se apki sab se bari shikayat kya hai?</label>
+        <textarea name="complaint_biggest" placeholder="Jo sab se bura laga, woh yahan likh sakti hain..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label"><span class="q-num">2.</span>Meri konsi baat apko sab se zyada hurt karti hai?</label>
+        <textarea name="complaint_hurts_most" placeholder="Wo baat jo dil pe lagti hai..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label"><span class="q-num">3.</span>Kya koi aisi baat hai jo main abhi tak samajh nahi saka?</label>
+        <textarea name="complaint_not_understood" placeholder="Jo main samajh na saka..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label"><span class="q-num">4.</span>Main ne aisi konsi ghalti ki jo ap chahti hain ke main dobara kabhi na karoon?</label>
+        <textarea name="complaint_never_repeat" placeholder="Wo ghalti jo dobara na ho..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label"><span class="q-num">5.</span>Agar ap meri jagah hotin toh kya behtar kartin?</label>
+        <textarea name="complaint_if_in_my_place" placeholder="Apki jagah se ek behtar raasta..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label" for="complaint_open">Jo kuch bhi kehna chahti hain, yahan bina kisi hesitation ke likh sakti hain...</label>
+        <textarea class="lg" id="complaint_open" name="complaint_open" placeholder="Yeh sirf apki jagah hai. Jo bhi dil mein hai..." ></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section" data-reveal>
+      <span class="section-num">four</span>
+      <h2>What should I understand?</h2>
+      <div class="divider"></div>
+      <div class="q">
+        <label class="q-label" for="understand_how">Ap chahti hain ke main apko kis tarah samjhoon?</label>
+        <textarea id="understand_how" name="understand_how" placeholder="Tarika jis se ap bina kahe samjha lein..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label" for="expectation">Apko mujh se kis cheez ki expectation hai?</label>
+        <textarea id="expectation" name="expectation" placeholder="Jo ap mujh se umeed rakhti hain..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label">Kya apko space chahiye?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="need_space" value="Haan, thora waqt chahiye."><span class="dot"></span><span class="text">Haan, thora waqt chahiye.</span></label>
+          <label class="opt"><input type="radio" name="need_space" value="Nahi, bas meri baat samajhna chahti hoon."><span class="dot"></span><span class="text">Nahi, bas meri baat samajhna chahti hoon.</span></label>
+          <label class="opt"><input type="radio" name="need_space" value="Abhi samajh nahi aa raha."><span class="dot"></span><span class="text">Abhi samajh nahi aa raha.</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="boundary">Kya koi boundary hai jis ka mujhe hamesha khayal rakhna chahiye?</label>
+        <textarea id="boundary" name="boundary" placeholder="Wo had jo main hamesha respect karoon..." ></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section" data-reveal>
+      <span class="section-num">five</span>
+      <h2>A Little Space For You</h2>
+      <div class="divider"></div>
+      <div class="q">
+        <label class="q-label" for="self_care">Aaj apne apne liye kya acha kiya?</label>
+        <textarea id="self_care" name="self_care" placeholder="Ek achi cheez jo apne khud ke liye ki..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label">Kya apne apni favourite book parhi?</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="read_book" value="Haan, parhi."><span class="dot"></span><span class="text">Haan, parhi.</span></label>
+          <label class="opt"><input type="radio" name="read_book" value="Nahi, parh nahi saki."><span class="dot"></span><span class="text">Nahi, parh nahi saki.</span></label>
+          <label class="opt"><input type="radio" name="read_book" value="Thora sa parhi."><span class="dot"></span><span class="text">Thora sa parhi.</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="need_anything">Kya apko kisi cheez ki zaroorat hai?</label>
+        <textarea id="need_anything" name="need_anything" placeholder="Jo cheez apko abhi chahiye..." ></textarea>
+      </div>
+      <div class="q">
+        <label class="q-label" for="wish_asked">Kya koi baat hai jo ap chahti hain koi ap se poochay?</label>
+        <textarea id="wish_asked" name="wish_asked" placeholder="Wo sawaal jo ap chahti hain koi pooche..." ></textarea>
+      </div>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section class="section" data-reveal>
+      <span class="section-num">lastly</span>
+      <h2>One Last Thing</h2>
+      <div class="divider"></div>
+      <p class="lead" style="font-size:1.12rem;color:var(--text);">Madam, bas ek aakhri baat...</p>
+      <p class="lead">Main apke jawab ko defend karne, argue karne ya apko manane ke liye nahi parhna chahta. Main chahta hoon ke pehli dafa sirf apki baat sunoon aur samjhoon. Apki feelings important hain, chahe un mein meri ghaltiyon hi kyun na hon.</p>
+      <div class="q">
+        <label class="q-label">Is waqt ap mujh se kya chahti hain?</label>
+        <span class="q-hint">optional — answer only if you want to</span>
+        <div class="options">
+          <label class="opt"><input type="radio" name="what_now" value="Bas meri baat samjhein."><span class="dot"></span><span class="text">Bas meri baat samjhein.</span></label>
+          <label class="opt"><input type="radio" name="what_now" value="Mujhe thora waqt dein."><span class="dot"></span><span class="text">Mujhe thora waqt dein.</span></label>
+          <label class="opt"><input type="radio" name="what_now" value="Apni ghaltiyon ko actions se theek karein."><span class="dot"></span><span class="text">Apni ghaltiyon ko actions se theek karein.</span></label>
+          <label class="opt"><input type="radio" name="what_now" value="Filhaal baat nahi karna chahti."><span class="dot"></span><span class="text">Filhaal baat nahi karna chahti.</span></label>
+          <label class="opt"><input type="radio" name="what_now" value="Kuch aur..."><span class="dot"></span><span class="text">Kuch aur...</span></label>
+        </div>
+      </div>
+      <div class="q">
+        <label class="q-label" for="what_now_text">Agar "kuch aur" hai, toh yahan likh sakti hain...</label>
+        <span class="q-hint">optional</span>
+        <textarea id="what_now_text" name="what_now_text" placeholder="Jo bhi ap chahti hain, dil se likh dein..." ></textarea>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="btn" id="submitBtn"><span class="label">Send My Little Diary ♡</span><span class="spinner" aria-hidden="true"></span></button>
+        <p class="form-note">Yeh diary sirf apke liye hai. Koi jaldi nahi, koi pressure nahi.</p>
+        <div class="error-box" id="errorBox" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- honeypot for spam -->
+    <input type="text" name="_gotcha" value="" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+  </form>
+</main>
+
+<!-- Thank you overlay -->
+<div id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+  <div class="thanks-inner">
+    <svg class="thanks-flower" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none">
+        <g stroke="#c9a96a" stroke-width="1.4">
+          <path d="M50 50 C 30 28, 12 38, 14 56 C 16 72, 34 74, 50 60"/>
+          <path d="M50 50 C 70 28, 88 38, 86 56 C 84 72, 66 74, 50 60"/>
+          <path d="M50 50 C 30 72, 34 88, 50 90 C 66 88, 70 72, 50 60"/>
+          <path d="M50 50 C 50 26, 42 14, 50 6 C 58 14, 50 26, 50 50"/>
+        </g>
+        <circle cx="50" cy="50" r="5" fill="#d98a8a"/>
+        <g stroke="#d98a8a" stroke-width="1" opacity="0.6">
+          <circle cx="50" cy="50" r="40" stroke-dasharray="2 6"/>
+        </g>
+      </g>
+    </svg>
+    <h2 class="thanks-title" id="thanksTitle">Thank You,<br/>Madam Tabeer ♡</h2>
+    <div class="thanks-script">with all my respect</div>
+    <p class="thanks-body">Apne apne dil ki baat share ki, uske liye shukriya. Main apke jawab ki izzat karunga. Apko jawab dene, baat karne ya kuch bhi karne ki koi jaldi nahi.</p>
+    <button class="btn gold" id="closeDiary">Close My Diary</button>
+  </div>
+</div>
+
+<script>
+/* ============ Decor: particles, hearts, flowers ============ */
+(function(){
+  const particles = document.getElementById('particles');
+  const hearts = document.getElementById('hearts');
+  const flowers = document.getElementById('flowers');
+  const heartGlyphs = ['♡','❀','✿','♡'];
+  const flowerColors = ['#eccfcf','#e2cfa5','#d98a8a','#f7e4e4'];
+
+  function rand(min,max){return Math.random()*(max-min)+min}
+
+  // particles
+  for(let i=0;i<26;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const size=rand(4,14);
+    p.style.width=size+'px';p.style.height=size+'px';
+    p.style.left=rand(0,100)+'%';
+    p.style.bottom=-20+'px';
+    p.style.animationDuration=rand(14,28)+'s';
+    p.style.animationDelay=rand(0,12)+'s';
+    p.style.opacity=rand(0.2,0.6);
+    particles.appendChild(p);
+  }
+  // hearts
+  for(let i=0;i<14;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=heartGlyphs[Math.floor(Math.random()*heartGlyphs.length)];
+    h.style.left=rand(0,100)+'%';
+    h.style.fontSize=rand(10,22)+'px';
+    h.style.animationDuration=rand(16,30)+'s';
+    h.style.animationDelay=rand(0,16)+'s';
+    h.style.color=flowerColors[Math.floor(Math.random()*flowerColors.length)];
+    hearts.appendChild(h);
+  }
+  // flowers (SVG)
+  for(let i=0;i<6;i++){
+    const f=document.createElement('div');
+    f.className='flower-float';
+    f.style.left=rand(0,95)+'%';
+    f.style.bottom=-50+'px';
+    const s=rand(28,54);
+    f.style.width=s+'px';f.style.height=s+'px';
+    f.style.animationDuration=rand(22,40)+'s';
+    f.style.animationDelay=rand(0,18)+'s';
+    const col=flowerColors[Math.floor(Math.random()*flowerColors.length)];
+    f.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="'+col+'" stroke-width="2">'
+      +'<path d="M50 50 C 30 30, 18 40, 22 58 C 26 74, 42 74, 50 60"/>'
+      +'<path d="M50 50 C 70 30, 82 40, 78 58 C 74 74, 58 74, 50 60"/>'
+      +'<path d="M50 50 C 34 70, 40 86, 50 88 C 60 86, 66 70, 50 60"/>'
+      +'<path d="M50 50 C 50 30, 44 18, 50 10 C 56 18, 50 30, 50 50"/>'
+      +'<circle cx="50" cy="50" r="4" fill="'+col+'"/></g></svg>';
+    flowers.appendChild(f);
+  }
+})();
+
+/* ============ Intro -> Begin ============ */
+document.getElementById('beginBtn').addEventListener('click', function(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('main').setAttribute('aria-hidden','false');
+  // reveal first section immediately
+  const first=document.querySelector('.section[data-reveal]');
+  if(first) first.classList.add('visible');
+  // smooth scroll to top of form
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ============ Reveal on scroll ============ */
+(function(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.section[data-reveal]').forEach(s=>obs.observe(s));
+})();
+
+/* ============ Soft ambient music (Web Audio API, self-contained) ============ */
+(function(){
+  const btn=document.getElementById('musicToggle');
+  let ctx, master, playing=false, nodes=[];
+
+  function start(){
+    ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended') ctx.resume();
+    master = ctx.createGain();
+    master.gain.value=0;
+    master.connect(ctx.destination);
+    // soft fade in
+    master.gain.linearRampToValueAtTime(0.06, ctx.currentTime+2.5);
+
+    // gentle chord pad: A2, C#3, E3, A3 (A major, very soft)
+    const freqs=[110,138.59,164.81,220];
+    const types=['sine','sine','sine','triangle'];
+    freqs.forEach((f,i)=>{
+      const osc=ctx.createOscillator();
+      osc.type=types[i];osc.frequency.value=f;
+      // slight detune for warmth
+      osc.detune.value=(i-1.5)*4;
+      const g=ctx.createGain();g.gain.value=0.18;
+      // slow LFO on gain for breathing
+      const lfo=ctx.createOscillator();lfo.frequency.value=0.05+i*0.02;
+      const lfoG=ctx.createGain();lfoG.gain.value=0.08;
+      lfo.connect(lfoG);lfoG.connect(g.gain);
+      lfo.start();
+      osc.connect(g);g.connect(master);
+      osc.start();
+      nodes.push(osc,lfo);
+    });
+    playing=true;
+    btn.classList.add('playing');
+    btn.title='Pause music';
+  }
+  function stop(){
+    if(!ctx) return;
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime+0.8);
+    setTimeout(()=>{
+      nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}});
+      nodes=[];
+    },900);
+    playing=false;
+    btn.classList.remove('playing');
+    btn.title='Play soft music';
+  }
+  btn.addEventListener('click', ()=>{ playing?stop():start(); });
+})();
+
+/* ============ Form submission (Formspree via fetch, dual endpoints) ============ */
+(function(){
+  const form=document.getElementById('diaryForm');
+  const btn=document.getElementById('submitBtn');
+  const errorBox=document.getElementById('errorBox');
+  const thanks=document.getElementById('thanks');
+
+  // Both endpoints receive the diary. Success if at least one accepts.
+  const ENDPOINTS=[
+    'https://formspree.io/f/xvkanlqj',
+    'https://formspree.io/f/moewelzz'
+  ];
+
+  async function sendTo(url, data){
+    try{
+      const res=await fetch(url, {
+        method:'POST',
+        body:data,
+        headers:{'Accept':'application/json'}
+      });
+      if(res.ok) return {ok:true};
+      let detail='';
+      try{
+        const j=await res.json();
+        if(j && Array.isArray(j.errors)) detail=j.errors.map(x=>x.message||x.field).join(', ');
+        else if(j && j.message) detail=j.message;
+      }catch(_){}
+      return {ok:false, status:res.status, detail};
+    }catch(err){
+      return {ok:false, status:0, detail:(err&&err.message)||'network error'};
+    }
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    errorBox.classList.remove('show');
+    btn.classList.add('loading');
+    btn.disabled=true;
+
+    // Fresh FormData each attempt so both endpoints get full data.
+    const data=new FormData(form);
+
+    const results=await Promise.allSettled(ENDPOINTS.map(u=>sendTo(u, data)));
+    const okCount=results.filter(r=>r.status==='fulfilled' && r.value.ok).length;
+
+    if(okCount>=1){
+      // success — show thank you, keep answers untouched
+      thanks.classList.add('show');
+      document.body.style.overflow='hidden';
+      return;
+    }
+
+    // both failed — preserve everything, show a clear error
+    const fails=results.map(r=>(r.status==='fulfilled'?r.value:{ok:false,detail:'rejected'}));
+    let msg='Diary bhejte waqt masla aa gaya. Apki likhi hui har baat mehfooz hai — kuch nahi mita. Thori der baad dobara try karein.';
+    // surface the most informative failure
+    const informative=fails.find(f=>f.detail);
+    if(informative && informative.detail) msg+=' ('+informative.detail+')';
+    errorBox.textContent=msg;
+    errorBox.classList.add('show');
+    btn.classList.remove('loading');
+    btn.disabled=false;
+  });
+
+  // Close diary button
+  document.getElementById('closeDiary').addEventListener('click', function(){
+    thanks.classList.remove('show');
+    document.body.style.overflow='';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
